@@ -5,12 +5,16 @@ sam_bio: "A fan of modern abstract art, especially Deconstructivism. Every morni
 ashley_name: "Ashley C"
 ashley_title: "Pop-up Barista & Content Director"
 ashley_bio: "Our pop-up coffee artist from New York City runs the shoot. The camera drinks first."
-simba_name: "Simba"
+simba_name: "Simba Z"
 simba_title: "Receptionist & Head of Customer Relations"
 simba_bio: "Greets every guest like a regular. Accepts tips in belly rubs."
 ricky_name: "Ricky Z"
 ricky_title: "Resident Critic & Classical Pianist"
 ricky_bio: "Our one-of-a-kind reviewer. Come for the unfiltered verdict, stay for the live piano."
+soba_name: "Soba C"
+soba_title: "Future Employee"
+schumacher_name: "Schumacher C"
+schumacher_title: "Future Employee"
 defaults:
   - scope:
       path: "gallery"
