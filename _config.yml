@@ -1,0 +1,18 @@
+story: "After trying just about every coffee shop in Irvine and Newport Beach, we brought the coffee crawl home. We’re a husband and wife learning to pull shots and pour hearts in our kitchen. This is our journal as we practice for the day we open a little café of our own."
+sam_name: "Samuel Z"
+sam_title: "Abstract Latte Artist"
+sam_bio: "A fan of modern abstract art, especially Deconstructivism. Every morning he tries to pour a heart. Some mornings, it’s a very convincing cloud."
+ashley_name: "Ashley C"
+ashley_title: "Pop-up Barista & Content Director"
+ashley_bio: "Our pop-up coffee artist from New York City runs the shoot. The camera drinks first."
+simba_name: "Simba"
+simba_title: "Receptionist & Head of Customer Relations"
+simba_bio: "Greets every guest like a regular. Accepts tips in belly rubs."
+ricky_name: "Ricky Z"
+ricky_title: "Resident Critic & Classical Pianist"
+ricky_bio: "Our one-of-a-kind reviewer. Come for the unfiltered verdict, stay for the live piano."
+defaults:
+  - scope:
+      path: "gallery"
+    values:
+      image: true

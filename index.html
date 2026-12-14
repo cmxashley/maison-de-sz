@@ -1,0 +1,39 @@
+---
+---
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maison de Sz — Home Barista Project</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:auto;width:88%;max-width:1320px;background:#faf8f2;color:#30291f;font:16px Georgia,serif}header,nav,footer,.brand,.row,article{display:flex;align-items:center;justify-content:space-between}header{height:92px;border-bottom:1px solid #d7cfc1}.brand{font-size:24px;letter-spacing:-1px;gap:10px}a{color:inherit;text-decoration:none}nav{gap:34px;font:14px Arial}nav a:hover,footer a:hover{color:#b6450b}main{display:grid;grid-template-columns:48% 52%;align-items:center;padding:5vw 0}small,footer,figcaption,.link{font:11px Arial;letter-spacing:2px;text-transform:uppercase}small:before,footer i{content:'';display:inline-block;background:conic-gradient(#eb5a12 25%,transparent 0 50%,#eb5a12 0 75%,transparent 0) 0 0/12px 12px;width:36px;height:12px;vertical-align:middle;margin-right:13px;transform:skew(-12deg)}h1,h2,h3{font-weight:400;letter-spacing:-.055em;margin:0}h1{font-size:clamp(56px,7.25vw,110px);line-height:1.08;margin:22px 0}p{font:16px/1.75 Arial;color:#64594e;max-width:450px;margin:0 6% 34px 0}.link{border-bottom:1px solid;padding-bottom:9px}.link span{font-size:18px;margin-left:20px;color:#d34e0b}figure{margin:0;text-align:center}img{width:100%;height:auto}figcaption{margin-top:14px;font-size:10px;letter-spacing:1.5px}section{border-top:1px solid #d7cfc1;padding:44px 0 56px}h2{font-size:clamp(40px,4vw,66px)}.jp{letter-spacing:5px;color:#806850;font-size:14px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:48px 5%;margin-top:40px}article{justify-content:start;gap:5%}article i{flex:none;width:30%;aspect-ratio:1;background:url(crew.png) 0 0/200% 200%;mix-blend-mode:multiply}article:nth-child(2) i{background-position:100% 0}article:nth-child(3) i{background-position:0 100%}article:nth-child(4) i{background-position:100% 100%}h3{font-size:30px}b{display:block;color:#a6400b;font:600 14px/1.45 Arial;margin:7px 0}article p{font-size:15px;margin:0;line-height:1.55}#gallery p{margin:20px 0 0;font:italic 21px Georgia}footer{border-top:1px solid #d7cfc1;padding:30px 0}
+@media(max-width:850px){.grid{grid-template-columns:1fr;gap:28px}article i{max-width:145px}main{display:block;padding:48px 0}figure{margin:44px auto 0;max-width:520px}h1{font-size:13vw}p{margin-right:0;max-width:100%}}
+@media(max-width:550px){header{height:72px}.brand{font-size:19px;gap:5px}.brand svg{width:27px}nav{gap:15px;font-size:13px}nav a:first-child{display:none}section{padding:32px 0}.jp{font-size:11px}h3{font-size:25px}article p,b{font-size:13px}footer{font-size:9px}figcaption{font-size:9px;letter-spacing:1px}}
+
+@font-face{font-family:Cormorant;src:url(cormorant-garamond.ttf);font-display:swap}
+@font-face{font-family:Jost;src:url(jost.ttf);font-display:swap}
+body,.brand,h1,h2,h3,#gallery p{font-family:Cormorant,serif;letter-spacing:-.018em}
+nav,p,b,small,footer,figcaption,.link{font-family:Jost,sans-serif;font-weight:400}
+nav,p{letter-spacing:.018em}p{line-height:1.72;color:#50493f}
+h1{font-size:min(7.05vw,105px)}.brand{font-size:27px}h3{font-size:33px}
+b{letter-spacing:.03em}article i{mask-image:radial-gradient(ellipse 70% 71%,black 78%,transparent 100%)}
+@media(max-width:850px){h1{font-size:13.5vw}}
+@media(max-width:550px){.brand{font-size:20px}h3{font-size:27px}article p,b{font-size:14px}}
+.album{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:20px}.album a{margin-top:24px;max-width:540px}.album img{aspect-ratio:4/5;object-fit:cover}</style>
+<header id="top"><a class="brand" href="#top"><svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.65"><circle cx="20" cy="11" r="8" fill="#ed6015" stroke="none"/><path d="M3 18h27q-1 14-13 14T3 18Zm27 2q9-3 6 4-2 4-9 3M4 35h26"/></svg>Maison de Sz</a><nav><a href="#story">Our story</a><a href="#crew">The crew</a><a href="#gallery">Gallery</a></nav></header>
+<main id="story"><div><small>Home Barista Project</small><h1>Maison de Sz</h1><p>{{ site.story | escape }}</p><a class="link" href="#crew">Meet the crew <span>↓</span></a></div><figure><img src="micra.png" alt="Illustration of our orange espresso machine with racing stripes and two cups on top"><figcaption>Porsche × La Marzocco · Linea Micra</figcaption></figure></main>
+<section id="crew"><div class="row"><h2>The crew</h2></div><div class="grid">
+<article><i></i><div><h3>{{ site.sam_name | escape }}</h3><b>{{ site.sam_title | escape }}</b><p>{{ site.sam_bio | escape }}</p></div></article>
+<article><i></i><div><h3>{{ site.ashley_name | escape }}</h3><b>{{ site.ashley_title | escape }}</b><p>{{ site.ashley_bio | escape }}</p></div></article>
+<article><i></i><div><h3>{{ site.simba_name | escape }}</h3><b>{{ site.simba_title | escape }}</b><p>{{ site.simba_bio | escape }}</p></div></article>
+<article><i></i><div><h3>{{ site.ricky_name | escape }}</h3><b>{{ site.ricky_title | escape }}</b><p>{{ site.ricky_bio | escape }}</p></div></article>
+</div></section>
+<section id="gallery"><div class="row"><h2>Gallery</h2></div>{% assign photos = site.static_files | where: "image", true | sort: "path" | reverse %}
+{% assign count = 0 %}
+<div class="album">
+{% for photo in photos %}
+{% assign ext = photo.extname | downcase %}
+{% if ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".webp" %}
+{% assign count = count | plus: 1 %}
+<a href="{{ photo.path | relative_url | escape }}"><img loading="lazy" src="{{ photo.path | relative_url | escape }}" alt="{{ photo.basename | replace: '-', ' ' | escape }}"></a>
+{% endif %}
+{% endfor %}
+</div>
+{% if count == 0 %}<p>To be updated</p>{% endif %}</section>
+<footer><span><i></i>Maison de Sz</span><a href="#top">Back to top ↑</a></footer></html>
