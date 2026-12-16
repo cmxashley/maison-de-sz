@@ -16,14 +16,32 @@ b{letter-spacing:.03em}article i{mask-image:radial-gradient(ellipse 70% 71%,blac
 @media(max-width:850px){h1{font-size:13.5vw}}
 @media(max-width:550px){.brand{font-size:20px}h3{font-size:27px}article p,b{font-size:14px}}
 .album{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:20px}.album a{margin-top:24px;max-width:540px}.album img{aspect-ratio:4/5;object-fit:cover}.instagram{display:inline-flex;align-items:center;gap:12px;margin-top:18px;min-height:44px;font:19px Jost,sans-serif;letter-spacing:.025em}.instagram svg{color:#c54b0c}.instagram:hover,.instagram:focus-visible{color:#a6400b;text-decoration:underline;text-underline-offset:5px}
-article.future i{background:url(future.webp) left center/200% 100% no-repeat;opacity:.58;mask-image:none}article.future:last-child i{background-position:right center}
+article.future i{position:relative;overflow:hidden;background:none;opacity:.58;mask-image:none}
+article.future i::before{content:"";position:absolute;background:url(future.webp) no-repeat 0 0/200% 100%;width:105%;height:105%;left:-8%;bottom:-1.8%}
+article.future:last-child i::before{background-position:right center;width:123%;height:123%;left:-2.6%;bottom:-4.7%}
+figure svg{display:block;width:100%;height:auto}
+
 .brand{white-space:nowrap}.brand img{width:72px;height:72px;clip-path:ellipse(48.45% 47.95% at 49.6% 49.7%);display:block;flex:none}
 @media(max-width:550px){.brand img{width:54px;height:54px}.brand{gap:7px}nav{gap:12px}}
 @media(max-width:400px){.brand{font-size:18px}.brand img{width:48px;height:48px}nav{font-size:12px;gap:9px}}
 @media(max-width:365px){.brand{font-size:16px;gap:4px}nav{font-size:11px;gap:7px}}
 </style>
 <header id="top"><a class="brand" href="#top"><img src="simba-badge.webp" width="72" height="72" alt="">Maison de Sz</a><nav><a href="#story">Our story</a><a href="#crew">Meet the Crew</a><a href="#gallery">Gallery</a></nav></header>
-<main id="story"><div><small>Home Barista Project</small><h1>Maison de Sz</h1><p>{{ site.story | escape }}</p><a class="link" href="#crew">Meet the Crew <span>↓</span></a></div><figure><img src="micra76-clear.webp" alt="Illustration of our orange espresso machine with number 76 and racing stripes and two cups on top"><figcaption>Porsche × La Marzocco · Linea Micra</figcaption></figure></main>
+<main id="story"><div><small>Home Barista Project</small><h1>Maison de Sz</h1><p>{{ site.story | escape }}</p><a class="link" href="#crew">Meet the Crew <span>↓</span></a></div><figure><svg viewBox="0 0 1536 1024" role="img" aria-label="Orange No. 76 espresso machine with two upside-down Aston Martin cups on the warming rack">
+  <defs>
+    <clipPath id="rack"><path d="M0 0H600V72L613 82V117L651 125V138H955V124L1003 118V0H1536V1024H0Z"/></clipPath>
+    <linearGradient id="chrome" x2="0" y2="1">
+      <stop stop-color="#604539"/><stop offset=".25" stop-color="#fff7ec"/><stop offset=".48" stop-color="#ad9179"/><stop offset=".55" stop-color="#634634"/><stop offset="1" stop-color="#a0816b"/>
+    </linearGradient>
+  </defs>
+  <image href="micra76-clear.webp" width="1536" height="1024" clip-path="url(#rack)"/>
+  <path d="M611 82L1005 86V103L611 99Z" fill="url(#chrome)" stroke="#392216" stroke-width="2"/>
+  <path d="M780 118H833V138H780Z" fill="#beaa94"/><path d="M786 125H829M785 132H820" stroke="#4e3a2b" stroke-width="3"/>
+  <path d="M611 117L1004 118" stroke="#442416" stroke-width="7"/>
+  <path d="M611 116L1004 117" stroke="#ed6c16" stroke-width="3"/>
+  <image href="cups.webp" width="452" height="146" preserveAspectRatio="none" transform="translate(1029 161) rotate(180)"/>
+</svg>
+<figcaption>Porsche × La Marzocco · Linea Micra</figcaption></figure></main>
 <section id="crew"><div class="row"><h2>Meet the Crew</h2></div><div class="grid">
 <article><i></i><div><h3>{{ site.sam_name | escape }}</h3><b>{{ site.sam_title | escape }}</b><p>{{ site.sam_bio | escape }}</p></div></article>
 <article><i></i><div><h3>{{ site.ashley_name | escape }}</h3><b>{{ site.ashley_title | escape }}</b><p>{{ site.ashley_bio | escape }}</p></div></article>

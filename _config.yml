@@ -12,9 +12,9 @@ ricky_name: "Ricky Z"
 ricky_title: "Resident Critic & Classical Pianist"
 ricky_bio: "Our one-of-a-kind reviewer. Come for the unfiltered verdict, stay for the live piano."
 soba_name: "Soba C"
-soba_title: "Future Employee"
+soba_title: "Incoming Receptionist"
 schumacher_name: "Schumacher C"
-schumacher_title: "Future Employee"
+schumacher_title: "Incoming Receptionist"
 defaults:
   - scope:
       path: "gallery"
