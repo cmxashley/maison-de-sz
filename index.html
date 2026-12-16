@@ -32,8 +32,13 @@ figure svg{display:block;width:100%;height:auto}
 .menu-list{display:grid;grid-template-columns:1.2fr 1fr;gap:28px 9%;margin:30px 0 0;font:400 clamp(26px,2.25vw,34px)/1.2 Caveat,cursive}
 .menu-list h3{font:inherit;font-size:1.18em;color:#a6400b;letter-spacing:0;margin-bottom:.36em}
 .menu-list ul{list-style:none;padding:0;margin:0}
-.menu-list li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:.19em 0;border-bottom:1px dashed #dfd5c6}
+.menu-list li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:.19em 0;border-bottom:1px dashed #dfd5c6}
 .menu-list span{font-size:.76em;color:#755944;white-space:nowrap}
+.simba-price{
+  display:block;flex:none;width:2.2em;aspect-ratio:4/3;
+  background:url(simba-prices.webp) no-repeat center calc(var(--row) * 100% / 7) / 100% 800%;
+  mix-blend-mode:multiply
+}
 .coffee{grid-row:span 2}
 @media(max-width:700px){
   .menu-list{grid-template-columns:1fr;margin-top:20px}
@@ -93,21 +98,21 @@ figure svg{display:block;width:100%;height:auto}
     <div class="coffee">
       <h3>Coffee</h3>
       <ul>
-        <li>Espresso</li>
-        <li>Double Espresso</li>
-        <li>Latte <span>(oat milk only)</span></li>
-        <li>Cappuccino <span>(oat milk only)</span></li>
-        <li>Cortado <span>(oat milk only)</span></li>
-        <li>Flat White <span>(oat milk only)</span></li>
+        <li><div>Espresso</div><i class="simba-price" role="img" style="--row:0" aria-label="Give Simba one head pat" title="Give Simba one head pat"></i></li>
+        <li><div>Double Espresso</div><i class="simba-price" role="img" style="--row:1" aria-label="Give Simba two head pats" title="Give Simba two head pats"></i></li>
+        <li><div>Latte <span>(oat milk only)</span></div><i class="simba-price" role="img" style="--row:2" aria-label="Scratch Simba’s chin" title="Scratch Simba’s chin"></i></li>
+        <li><div>Cappuccino <span>(oat milk only)</span></div><i class="simba-price" role="img" style="--row:3" aria-label="Rub Simba’s ear" title="Rub Simba’s ear"></i></li>
+        <li><div>Cortado <span>(oat milk only)</span></div><i class="simba-price" role="img" style="--row:4" aria-label="High-five Simba" title="High-five Simba"></i></li>
+        <li><div>Flat White <span>(oat milk only)</span></div><i class="simba-price" role="img" style="--row:5" aria-label="Play fetch with Simba" title="Play fetch with Simba"></i></li>
       </ul>
     </div>
     <div>
       <h3>Upcoming</h3>
-      <ul><li>Affogato</li><li>Mocha</li></ul>
+      <ul><li><div>Affogato</div><i class="simba-price" role="img" style="--row:6" aria-label="Give Simba a treat" title="Give Simba a treat"></i></li><li><div>Mocha</div><i class="simba-price" role="img" style="--row:7" aria-label="Gently squish Simba’s cheeks" title="Gently squish Simba’s cheeks"></i></li></ul>
     </div>
     <div>
       <h3>Pop Up Only</h3>
-      <ul><li>Espresso Martini</li><li>Irish Coffee</li></ul>
+      <ul><li><div>Espresso Martini</div><span>Price on demand</span></li><li><div>Irish Coffee</div><span>Price on demand</span></li></ul>
     </div>
   </div>
 </section>
