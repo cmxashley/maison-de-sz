@@ -25,8 +25,29 @@ figure svg{display:block;width:100%;height:auto}
 @media(max-width:550px){.brand img{width:54px;height:54px}.brand{gap:7px}nav{gap:12px}}
 @media(max-width:400px){.brand{font-size:18px}.brand img{width:48px;height:48px}nav{font-size:12px;gap:9px}}
 @media(max-width:365px){.brand{font-size:16px;gap:4px}nav{font-size:11px;gap:7px}}
+@font-face{font-family:Caveat;src:url(caveat.woff) format("woff");font-display:swap}
+#menu{scroll-margin-top:12px}
+#menu h2{display:flex;align-items:center;gap:16px}
+#menu h2 svg{width:1.04em;color:#b6450b;transform:rotate(-7deg)}
+.menu-list{display:grid;grid-template-columns:1.2fr 1fr;gap:28px 9%;margin:30px 0 0;font:400 clamp(26px,2.25vw,34px)/1.2 Caveat,cursive}
+.menu-list h3{font:inherit;font-size:1.18em;color:#a6400b;letter-spacing:0;margin-bottom:.36em}
+.menu-list ul{list-style:none;padding:0;margin:0}
+.menu-list li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:.19em 0;border-bottom:1px dashed #dfd5c6}
+.menu-list span{font-size:.76em;color:#755944;white-space:nowrap}
+.coffee{grid-row:span 2}
+@media(max-width:700px){
+  .menu-list{grid-template-columns:1fr;margin-top:20px}
+  .menu-list li{padding:.24em 0}
+  nav{gap:14px}
+}
+@media(max-width:550px){
+  header{height:auto;flex-direction:column;padding:10px 0 14px;gap:8px}
+  .brand{font-size:22px}
+  nav{width:100%;justify-content:space-between;font-size:14px;gap:6px}
+  nav a:first-child{display:inline}
+}
 </style>
-<header id="top"><a class="brand" href="#top"><img src="simba-badge.webp" width="72" height="72" alt="">Maison de Sz</a><nav><a href="#story">Our story</a><a href="#crew">Meet the Crew</a><a href="#gallery">Gallery</a></nav></header>
+<header id="top"><a class="brand" href="#top"><img src="simba-badge.webp" width="72" height="72" alt="">Maison de Sz</a><nav><a href="#story">Our story</a><a href="#menu">Menu</a><a href="#crew">Meet the Crew</a><a href="#gallery">Gallery</a></nav></header>
 <main id="story"><div><small>Home Barista Project</small><h1>Maison de Sz</h1><p>{{ site.story | escape }}</p><a class="link" href="#crew">Meet the Crew <span>↓</span></a></div><figure><svg viewBox="0 0 1536 1024" role="img" aria-label="Orange No. 76 espresso machine with an upside-down Aston Martin cup in front of an inverted Porsche cup on the warming rack">
   <defs>
     <clipPath id="rack"><path d="M0 0H600V72L613 82V117L651 125V138H955V124L1003 118V0H1536V1024H0Z"/></clipPath>
@@ -35,6 +56,10 @@ figure svg{display:block;width:100%;height:auto}
     <linearGradient id="chrome" x2="0" y2="1">
       <stop stop-color="#604539"/><stop offset=".25" stop-color="#fff7ec"/><stop offset=".48" stop-color="#ad9179"/><stop offset=".55" stop-color="#634634"/><stop offset="1" stop-color="#a0816b"/>
     </linearGradient>
+    <clipPath id="crest"><rect x="836.5" y="43" width="56" height="66"/></clipPath>
+    <linearGradient id="crestGlaze"><stop stop-color="#f1d8bc"/><stop offset=".55" stop-color="#f6dfc5"/><stop offset="1" stop-color="#f7e3cc"/></linearGradient>
+    <clipPath id="wings"><rect x="675" y="84" width="132" height="40"/></clipPath>
+    <clipPath id="ivory"><rect x="674" y="83" width="134" height="40"/></clipPath>
   </defs>
   <image href="micra76-clear.webp" width="1536" height="1024" clip-path="url(#rack)"/>
   <path d="M611 82L1005 86V103L611 99Z" fill="url(#chrome)" stroke="#392216" stroke-width="2"/>
@@ -47,12 +72,45 @@ figure svg{display:block;width:100%;height:auto}
   <g clip-path="url(#tray)"><image href="micra76-clear.webp" width="1536" height="1024" transform="translate(-1350 0) scale(2.25 1)"/></g>
   <ellipse cx="866" cy="130" rx="83" ry="10" fill="#48230e" opacity=".36"/>
   <image href="porsche-cup.webp" width="225" height="141" preserveAspectRatio="none" transform="translate(992 138) rotate(180)"/>
+    <path d="M836 62Q836 51 864 41Q894 52 894 69V106Q866 114 836 106Z" fill="url(#crestGlaze)"/>
+    <g transform="translate(864.5 76) scale(0.68) translate(-864.5 -76)" clip-path="url(#crest)"><image href="porsche-cup.webp" width="225" height="141" preserveAspectRatio="none" transform="translate(992 138) rotate(180)"/></g>
   <ellipse cx="742" cy="148" rx="90" ry="10" fill="#48230e" opacity=".4"/>
   <g clip-path="url(#aston)">
     <image href="cups.webp" width="456" height="148" preserveAspectRatio="none" transform="translate(1056 163) rotate(180)"/>
+    <g clip-path="url(#ivory)"><image href="cups.webp" width="456" height="296" preserveAspectRatio="none" transform="translate(1056 288) rotate(180)"/></g>
+    <g transform="translate(741 104) scale(0.48) translate(-741 -104)" clip-path="url(#wings)"><image href="cups.webp" width="456" height="148" preserveAspectRatio="none" transform="translate(1056 163) rotate(180)"/></g>
   </g>
 </svg>
 <figcaption>Porsche × La Marzocco · Linea Micra</figcaption></figure></main>
+<section id="menu" aria-labelledby="menu-title">
+  <h2 id="menu-title">Menu
+    <svg aria-hidden="true" viewBox="0 0 64 56" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 22Q24 18 46 21C45 34 42 43 29 44S11 38 9 22ZM10 23Q26 28 45 22M46 24C62 16 59 37 43 36M4 45Q26 54 56 44M17 50Q29 54 42 50"/>
+      <path d="M21 15C25 9 16 10 21 4M31 15C37 10 27 9 33 2"/>
+    </svg>
+  </h2>
+  <div class="menu-list">
+    <div class="coffee">
+      <h3>Coffee</h3>
+      <ul>
+        <li>Espresso</li>
+        <li>Double Espresso</li>
+        <li>Latte <span>(oat milk only)</span></li>
+        <li>Cappuccino <span>(oat milk only)</span></li>
+        <li>Cortado <span>(oat milk only)</span></li>
+        <li>Flat White <span>(oat milk only)</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Upcoming</h3>
+      <ul><li>Affogato</li><li>Mocha</li></ul>
+    </div>
+    <div>
+      <h3>Pop Up Only</h3>
+      <ul><li>Espresso Martini</li><li>Irish Coffee</li></ul>
+    </div>
+  </div>
+</section>
 <section id="crew"><div class="row"><h2>Meet the Crew</h2></div><div class="grid">
 <article><i></i><div><h3>{{ site.sam_name | escape }}</h3><b>{{ site.sam_title | escape }}</b><p>{{ site.sam_bio | escape }}</p></div></article>
 <article><i></i><div><h3>{{ site.ashley_name | escape }}</h3><b>{{ site.ashley_title | escape }}</b><p>{{ site.ashley_bio | escape }}</p></div></article>
