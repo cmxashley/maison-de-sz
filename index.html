@@ -27,9 +27,11 @@ figure svg{display:block;width:100%;height:auto}
 @media(max-width:365px){.brand{font-size:16px;gap:4px}nav{font-size:11px;gap:7px}}
 </style>
 <header id="top"><a class="brand" href="#top"><img src="simba-badge.webp" width="72" height="72" alt="">Maison de Sz</a><nav><a href="#story">Our story</a><a href="#crew">Meet the Crew</a><a href="#gallery">Gallery</a></nav></header>
-<main id="story"><div><small>Home Barista Project</small><h1>Maison de Sz</h1><p>{{ site.story | escape }}</p><a class="link" href="#crew">Meet the Crew <span>↓</span></a></div><figure><svg viewBox="0 0 1536 1024" role="img" aria-label="Orange No. 76 espresso machine with two upside-down Aston Martin cups on the warming rack">
+<main id="story"><div><small>Home Barista Project</small><h1>Maison de Sz</h1><p>{{ site.story | escape }}</p><a class="link" href="#crew">Meet the Crew <span>↓</span></a></div><figure><svg viewBox="0 0 1536 1024" role="img" aria-label="Orange No. 76 espresso machine with an upside-down Aston Martin cup in front of an inverted Porsche cup on the warming rack">
   <defs>
     <clipPath id="rack"><path d="M0 0H600V72L613 82V117L651 125V138H955V124L1003 118V0H1536V1024H0Z"/></clipPath>
+    <clipPath id="aston"><rect x="600" y="15" width="228" height="148"/></clipPath>
+    <clipPath id="tray"><path d="M811 122H974L942 152H811Z"/></clipPath>
     <linearGradient id="chrome" x2="0" y2="1">
       <stop stop-color="#604539"/><stop offset=".25" stop-color="#fff7ec"/><stop offset=".48" stop-color="#ad9179"/><stop offset=".55" stop-color="#634634"/><stop offset="1" stop-color="#a0816b"/>
     </linearGradient>
@@ -39,7 +41,16 @@ figure svg{display:block;width:100%;height:auto}
   <path d="M780 118H833V138H780Z" fill="#beaa94"/><path d="M786 125H829M785 132H820" stroke="#4e3a2b" stroke-width="3"/>
   <path d="M611 117L1004 118" stroke="#442416" stroke-width="7"/>
   <path d="M611 116L1004 117" stroke="#ed6c16" stroke-width="3"/>
-  <image href="cups.webp" width="452" height="146" preserveAspectRatio="none" transform="translate(1029 161) rotate(180)"/>
+  <path d="M622 121L974 122 941 152 642 150Z" fill="#c6ad92"/>
+  <path d="M627 124H967M634 132H959M643 140H951M650 148H941" stroke="#50372b" stroke-width="3" stroke-dasharray="26 10" stroke-linecap="round"/>
+  <path d="M627 126H967M634 134H959M643 142H951M650 150H941" stroke="#fff1d7" stroke-width="1.5" stroke-dasharray="26 10"/>
+  <g clip-path="url(#tray)"><image href="micra76-clear.webp" width="1536" height="1024" transform="translate(-1350 0) scale(2.25 1)"/></g>
+  <ellipse cx="866" cy="130" rx="83" ry="10" fill="#48230e" opacity=".36"/>
+  <image href="porsche-cup.webp" width="225" height="141" preserveAspectRatio="none" transform="translate(992 138) rotate(180)"/>
+  <ellipse cx="742" cy="148" rx="90" ry="10" fill="#48230e" opacity=".4"/>
+  <g clip-path="url(#aston)">
+    <image href="cups.webp" width="456" height="148" preserveAspectRatio="none" transform="translate(1056 163) rotate(180)"/>
+  </g>
 </svg>
 <figcaption>Porsche × La Marzocco · Linea Micra</figcaption></figure></main>
 <section id="crew"><div class="row"><h2>Meet the Crew</h2></div><div class="grid">
