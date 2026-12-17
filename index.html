@@ -56,7 +56,9 @@ html{overflow-anchor:none}
 .js #scene{position:sticky;top:0}
 .js #distance{height:76vh;height:76svh}
 .js .brand{position:relative;z-index:5}
-.js .brand img{transform-origin:center;will-change:transform}
+.js .brand{width:110px;aspect-ratio:550/560;flex:none}
+@media(max-width:550px){.js .brand{width:104px}}
+.js .brand img{position:absolute;max-width:none;left:0;top:0;width:100%}
 .js header{border-bottom-color:transparent;position:relative}
 .js header:after{content:'';position:absolute;bottom:-1px;height:1px;background:#d7cfc1;width:100%;transform:scaleX(var(--rule,0))}
 .js nav,.js main>div,.js figure,.js section,.js footer{opacity:0}
@@ -70,7 +72,7 @@ html{overflow-anchor:none}
 #enter{position:absolute;left:50%;top:89vh;top:89svh;transform:translate(-50%,-14px);width:96px;height:54px;background:transparent;border:0;cursor:pointer;pointer-events:auto}
 #orn[hidden]{display:none}
 </style><body><div id="scene">
-<header id="top"><a class="brand" href="#top"><img src="simba-clear.png" width="550" height="560" alt="Maison de Sz — Home Barista"></a><nav><a href="#story">Our story</a><a href="#menu">Menu</a><a href="#crew">Meet the Crew</a><a href="#gallery">Gallery</a></nav></header>
+<header id="top"><a class="brand" href="#top"><img src="simba-hd.svg" width="550" height="560" alt="Maison de Sz — Home Barista"></a><nav><a href="#story">Our story</a><a href="#menu">Menu</a><a href="#crew">Meet the Crew</a><a href="#gallery">Gallery</a></nav></header>
 <main id="story"><div><small>Home Barista Project</small><h1>Maison de Sz</h1><p>{{ site.story | escape }}</p><a class="link" href="#crew">Meet the Crew <span>↓</span></a></div><figure><svg viewBox="0 0 1536 1024" role="img" aria-label="Orange No. 76 espresso machine with an upside-down Aston Martin cup in front of an inverted Porsche cup on the warming rack">
   <defs>
     <clipPath id="rack"><path d="M0 0H600V72L613 82V117L651 125V138H955V124L1003 118V0H1536V1024H0Z"/></clipPath>
@@ -180,15 +182,16 @@ const layers=[['nav',.55,.89,16],['main>div',.44,.93,58],['figure',.53,1,82],['s
 
 const orn=document.createElement('div')
 orn.id='orn';scene.prepend(orn)
-let dx,dy,scale,travel,frame,prev=-1
+let dx,dy,baseWidth,coverWidth,travel,frame,prev=-1
 function measure(){
  const r=brand.getBoundingClientRect()
  travel=distance.offsetHeight
  const h=travel/.76
  dx=document.documentElement.clientWidth/2-r.left-r.width/2
  dy=h*.455-brand.offsetTop-r.height/2
- scale=Math.min(innerWidth*.55,h*.37,340)/r.width
- orn.innerHTML=decorate(document.documentElement.clientWidth,h,scale*r.width)+'<button type="button" id="enter" aria-label="Scroll to Our story"></button>'
+ baseWidth=r.width
+ coverWidth=Math.min(innerWidth*.55,h*.37,340)
+ orn.innerHTML=decorate(document.documentElement.clientWidth,h,coverWidth)+'<button type="button" id="enter" aria-label="Scroll to Our story"></button>'
  orn.firstChild.setAttribute('aria-hidden','true')
  get('#enter').onclick=()=>go('story')
  prev=-1;render();
@@ -203,7 +206,13 @@ function render(){
  orn.hidden=fade===0
  orn.style.opacity=fade
  orn.style.marginTop=(-18*(1-fade))+'px'
- mark.style.transform=less&&t>0?'none':'translate3d('+dx*(1-smooth(.12,.85,t))+'px,'+dy*k+'px,0) scale('+(1+(scale-1)*(1-smooth(0,.84,t)))+')'
+ // Draw the vector at its final size instead of scaling a header-sized layer.
+ const extra=(coverWidth-baseWidth)*(less?k:1-smooth(0,.84,t))
+ const x=dx*(less?k:1-smooth(.12,.85,t))-extra/2
+ const y=dy*k-extra*280/550
+ mark.style.width=(baseWidth+extra)+'px'
+ mark.style.left=x+'px'
+ mark.style.top=y+'px'
  scene.style.setProperty('--rule',smooth(.43,.94,t))
  for(const [els,a,b,rise] of layers){
   const p=smooth(less?.02:a,less?.55:b,t)
