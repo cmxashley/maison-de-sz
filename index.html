@@ -21,8 +21,8 @@ article.future i::before{content:"";position:absolute;background:url(future.webp
 article.future:last-child i::before{background-position:right center;width:123%;height:123%;left:-2.6%;bottom:-4.7%}
 figure svg{display:block;width:100%;height:auto}
 
-.brand{white-space:nowrap}.brand img{display:block;width:124px;height:auto}
-@media(max-width:550px){.brand img{width:118px}.brand{gap:7px}nav{gap:12px}}
+.brand{white-space:nowrap}.brand img{display:block;width:110px;height:auto;mix-blend-mode:multiply}
+@media(max-width:550px){.brand img{width:104px}.brand{gap:7px}nav{gap:12px}}
 @media(max-width:400px){.brand{font-size:18px}nav{font-size:12px;gap:9px}}
 @media(max-width:365px){.brand{font-size:16px;gap:4px}nav{font-size:11px;gap:7px}}
 @font-face{font-family:Caveat;src:url(caveat.woff) format("woff");font-display:swap}
@@ -36,9 +36,10 @@ figure svg{display:block;width:100%;height:auto}
 .menu-list span{font-size:.76em;color:#755944;white-space:nowrap}
 .simba-price{
   display:block;flex:none;width:2.2em;aspect-ratio:4/3;
-  background:url(simba-prices.webp) no-repeat center calc(var(--row) * 100% / 7) / 100% 800%;
+  background:url(ink-prices.webp) no-repeat center calc(var(--row) * 100% / 7) / 100% 800%;
   mix-blend-mode:multiply
 }
+.double-pat{position:relative}.double-pat::after{content:"×2";position:absolute;right:-.22em;top:-.04em;font:600 .43em/1 Jost,sans-serif;color:#b6450b}
 .coffee{grid-row:span 2}
 @media(max-width:700px){
   .menu-list{grid-template-columns:1fr;margin-top:20px}
@@ -52,7 +53,7 @@ figure svg{display:block;width:100%;height:auto}
   nav a:first-child{display:inline}
 }
 </style>
-<header id="top"><a class="brand" href="#top"><img src="maison-simba.webp" width="620" height="520" alt="Maison de Sz — Home Barista"></a><nav><a href="#story">Our story</a><a href="#menu">Menu</a><a href="#crew">Meet the Crew</a><a href="#gallery">Gallery</a></nav></header>
+<header id="top"><a class="brand" href="#top"><img src="steam-simba.webp" width="494" height="506" alt="Maison de Sz — Home Barista"></a><nav><a href="#story">Our story</a><a href="#menu">Menu</a><a href="#crew">Meet the Crew</a><a href="#gallery">Gallery</a></nav></header>
 <main id="story"><div><small>Home Barista Project</small><h1>Maison de Sz</h1><p>{{ site.story | escape }}</p><a class="link" href="#crew">Meet the Crew <span>↓</span></a></div><figure><svg viewBox="0 0 1536 1024" role="img" aria-label="Orange No. 76 espresso machine with an upside-down Aston Martin cup in front of an inverted Porsche cup on the warming rack">
   <defs>
     <clipPath id="rack"><path d="M0 0H600V72L613 82V117L651 125V138H955V124L1003 118V0H1536V1024H0Z"/></clipPath>
@@ -99,7 +100,7 @@ figure svg{display:block;width:100%;height:auto}
       <h3>Coffee</h3>
       <ul>
         <li><div>Espresso</div><i class="simba-price" role="img" style="--row:0" aria-label="Give Simba one head pat" title="Give Simba one head pat"></i></li>
-        <li><div>Double Espresso</div><i class="simba-price" role="img" style="--row:1" aria-label="Give Simba two head pats" title="Give Simba two head pats"></i></li>
+        <li><div>Double Espresso</div><i class="simba-price double-pat" role="img" style="--row:1" aria-label="Give Simba two head pats" title="Give Simba two head pats"></i></li>
         <li><div>Latte <span>(oat milk only)</span></div><i class="simba-price" role="img" style="--row:2" aria-label="Scratch Simba’s chin" title="Scratch Simba’s chin"></i></li>
         <li><div>Cappuccino <span>(oat milk only)</span></div><i class="simba-price" role="img" style="--row:3" aria-label="Rub Simba’s ear" title="Rub Simba’s ear"></i></li>
         <li><div>Cortado <span>(oat milk only)</span></div><i class="simba-price" role="img" style="--row:4" aria-label="High-five Simba" title="High-five Simba"></i></li>
