@@ -21,7 +21,7 @@ article.future i::before{content:"";position:absolute;background:url(future.webp
 article.future:last-child i::before{background-position:right center;width:123%;height:123%;left:-2.6%;bottom:-4.7%}
 figure svg{display:block;width:100%;height:auto}
 
-.brand{white-space:nowrap}.brand img{display:block;width:110px;height:auto;mix-blend-mode:multiply}
+.brand{white-space:nowrap}.brand img{display:block;width:110px;height:auto}
 @media(max-width:550px){.brand img{width:104px}.brand{gap:7px}nav{gap:12px}}
 @media(max-width:400px){.brand{font-size:18px}nav{font-size:12px;gap:9px}}
 @media(max-width:365px){.brand{font-size:16px;gap:4px}nav{font-size:11px;gap:7px}}
@@ -52,8 +52,25 @@ figure svg{display:block;width:100%;height:auto}
   nav{width:100%;justify-content:space-between;font-size:14px;gap:6px}
   nav a:first-child{display:inline}
 }
-</style>
-<header id="top"><a class="brand" href="#top"><img src="simba-line.webp" width="550" height="560" alt="Maison de Sz — Home Barista"></a><nav><a href="#story">Our story</a><a href="#menu">Menu</a><a href="#crew">Meet the Crew</a><a href="#gallery">Gallery</a></nav></header>
+html{overflow-anchor:none}
+.js #scene{position:sticky;top:0}
+.js #distance{height:76vh;height:76svh}
+.js .brand{position:relative;z-index:5}
+.js .brand img{transform-origin:center;will-change:transform}
+.js header{border-bottom-color:transparent;position:relative}
+.js header:after{content:'';position:absolute;bottom:-1px;height:1px;background:#d7cfc1;width:100%;transform:scaleX(var(--rule,0))}
+.js nav,.js main>div,.js figure,.js section,.js footer{opacity:0}
+.js main>div,.js figure{will-change:transform,opacity}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#scene,header{background:#faf8f2} .js header{z-index:2}.js #scene{isolation:isolate}
+
+#orn{position:absolute;top:0;left:50%;transform:translateX(-50%);pointer-events:none;z-index:4;line-height:0}
+
+#enter{position:absolute;left:50%;top:89vh;top:89svh;transform:translate(-50%,-14px);width:96px;height:54px;background:transparent;border:0;cursor:pointer;pointer-events:auto}
+#orn[hidden]{display:none}
+</style><body><div id="scene">
+<header id="top"><a class="brand" href="#top"><img src="simba-clear.png" width="550" height="560" alt="Maison de Sz — Home Barista"></a><nav><a href="#story">Our story</a><a href="#menu">Menu</a><a href="#crew">Meet the Crew</a><a href="#gallery">Gallery</a></nav></header>
 <main id="story"><div><small>Home Barista Project</small><h1>Maison de Sz</h1><p>{{ site.story | escape }}</p><a class="link" href="#crew">Meet the Crew <span>↓</span></a></div><figure><svg viewBox="0 0 1536 1024" role="img" aria-label="Orange No. 76 espresso machine with an upside-down Aston Martin cup in front of an inverted Porsche cup on the warming rack">
   <defs>
     <clipPath id="rack"><path d="M0 0H600V72L613 82V117L651 125V138H955V124L1003 118V0H1536V1024H0Z"/></clipPath>
@@ -139,4 +156,75 @@ figure svg{display:block;width:100%;height:auto}
 {% if count == 0 %}<p>To be updated</p>{% endif %}</section>
 <section id="social"><h2>Social Media</h2>
 <a class="instagram" href="https://www.instagram.com/maison.de.sz/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @maison.de.sz (opens in a new tab)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/><circle cx="18" cy="6" r="1.2" fill="currentColor" stroke="none"/></svg>@maison.de.sz</a></section>
-<footer><span><i></i>Maison de Sz</span><a href="#top">Back to top ↑</a></footer></html>
+<footer><span><i></i>Maison de Sz</span><a href="#top">Back to top ↑</a></footer></div><div id="distance"></div><script>document.documentElement.classList.add("js")
+function decorate(w,h,L){
+ const c=w/2,y=h*.455,low=y+L*.509
+ const ink='#593824',gold='#af845d',orange='#cc551c'
+ const text=(x,y,t,s=10,k=2.8,col=ink)=>'<text x="'+x+'" y="'+y+'" font-family="Jost, sans-serif" font-size="'+s+'" letter-spacing="'+k+'" text-anchor="middle" fill="'+col+'">'+t+'</text>'
+ const line=(d,color=gold,sw=.85)=>'<path d="'+d+'" stroke-width="'+sw+'" stroke="'+color+'" fill="none" stroke-linecap="round"/>'
+ const group=(x,y,inside,z=1)=>'<g transform="translate('+x+' '+y+') scale('+z+')">'+inside+'</g>'
+ const rule=(y,r,g)=>line('M'+(c-r)+' '+y+'H'+(c-g)+' M'+(c+g)+' '+y+'H'+(c+r))
+ let a='',gap=Math.min(42,h*.047)
+ const r=Math.min(w*.32,L*.68),loc='IRVINE, CALIFORNIA'
+   let flags=''
+   for(let n=0;n<8;n++)flags+='<rect x="'+(n*4-16)+'" y="'+(n%2*4-4)+'" width="4" height="4" fill="'+orange+'"/>'
+ a+=rule(low+gap,r,28)+group(c,low+gap,flags)+text(c,low+gap+29,loc,10,3)
+ const down=h*.89
+ a+=text(c,down+3,'SCROLL',9,3,'#85674d')+group(c,down+14,line('M0 0V18 M-4 14L0 18L4 14',orange,1.15))
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'">'+a+'</svg>'
+}
+const get=s=>document.querySelector(s),scene=get('#scene'),brand=get('.brand'),mark=get('.brand img'),distance=get('#distance')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const smooth=(a,b,x)=>{let u=Math.min(1,Math.max(0,(x-a)/(b-a)));return u*u*(3-2*u)}
+const layers=[['nav',.55,.89,16],['main>div',.44,.93,58],['figure',.53,1,82],['section,footer',.74,1,44]].map(([s,...v])=>[Array.from(document.querySelectorAll(s)),...v])
+
+const orn=document.createElement('div')
+orn.id='orn';scene.prepend(orn)
+let dx,dy,scale,travel,frame,prev=-1
+function measure(){
+ const r=brand.getBoundingClientRect()
+ travel=distance.offsetHeight
+ const h=travel/.76
+ dx=document.documentElement.clientWidth/2-r.left-r.width/2
+ dy=h*.455-brand.offsetTop-r.height/2
+ scale=Math.min(innerWidth*.55,h*.37,340)/r.width
+ orn.innerHTML=decorate(document.documentElement.clientWidth,h,scale*r.width)+'<button type="button" id="enter" aria-label="Scroll to Our story"></button>'
+ orn.firstChild.setAttribute('aria-hidden','true')
+ get('#enter').onclick=()=>go('story')
+ prev=-1;render();
+}
+function render(){
+ frame=0
+ const t=Math.min(1,Math.max(0,scrollY/travel))
+ if(t===prev)return
+ prev=t
+ const less=reduced.matches,k=less?(t===0?1:0):1-smooth(0,.83,t)
+ const fade=1-smooth(0,less?.02:.45,t)
+ orn.hidden=fade===0
+ orn.style.opacity=fade
+ orn.style.marginTop=(-18*(1-fade))+'px'
+ mark.style.transform=less&&t>0?'none':'translate3d('+dx*(1-smooth(.12,.85,t))+'px,'+dy*k+'px,0) scale('+(1+(scale-1)*(1-smooth(0,.84,t)))+')'
+ scene.style.setProperty('--rule',smooth(.43,.94,t))
+ for(const [els,a,b,rise] of layers){
+  const p=smooth(less?.02:a,less?.55:b,t)
+  for(const el of els){el.style.opacity=p;el.style.visibility=p?'visible':'hidden';el.style.transform=less||p===1?'none':'translateY('+rise*(1-p)+'px)'}
+ }
+}
+function queue(){if(!frame)frame=requestAnimationFrame(render)}
+addEventListener('scroll',queue,{passive:true})
+addEventListener('resize',measure)
+addEventListener('pageshow',measure)
+document.fonts.ready.then(measure)
+function go(id){
+ const y=id==='top'?0:id==='story'?travel:travel+document.getElementById(id).offsetTop
+ scrollTo({top:y,behavior:reduced.matches?'instant':'smooth'})
+}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a===brand&&scrollY<travel*.4?'story':a.hash.slice(1))}))
+measure()
+function followHash(){
+ const id=location.hash.slice(1)
+ if(['story','menu','crew','gallery','social','top'].includes(id))go(id)
+}
+addEventListener('hashchange',followHash)
+if(location.hash) addEventListener('load',followHash)
+</script></body></html>
