@@ -1,6 +1,13 @@
 ---
 ---
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maison de Sz — Home Barista Project</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T2H33MHZ"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Maison de Sz — Home Barista Project</title>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:auto;width:88%;max-width:1320px;background:#faf8f2;color:#30291f;font:16px Georgia,serif}header,nav,footer,.brand,.row,article{display:flex;align-items:center;justify-content:space-between}header{height:124px;border-bottom:1px solid #d7cfc1}.brand{font-size:24px;letter-spacing:-1px;gap:10px}a{color:inherit;text-decoration:none}nav{gap:34px;font:14px Arial}nav a:hover,footer a:hover{color:#b6450b}main{display:grid;grid-template-columns:48% 52%;align-items:center;padding:5vw 0}small,footer,figcaption,.link{font:11px Arial;letter-spacing:2px;text-transform:uppercase}small:before,footer i{content:'';display:inline-block;background:conic-gradient(#eb5a12 25%,transparent 0 50%,#eb5a12 0 75%,transparent 0) 0 0/12px 12px;width:36px;height:12px;vertical-align:middle;margin-right:13px;transform:skew(-12deg)}h1,h2,h3{font-weight:400;letter-spacing:-.055em;margin:0}h1{font-size:clamp(56px,7.25vw,110px);line-height:1.08;margin:22px 0}p{font:16px/1.75 Arial;color:#64594e;max-width:450px;margin:0 6% 34px 0}.link{border-bottom:1px solid;padding-bottom:9px}.link span{font-size:18px;margin-left:20px;color:#d34e0b}figure{margin:0;text-align:center}img{width:100%;height:auto}figcaption{margin-top:14px;font-size:10px;letter-spacing:1.5px}section{border-top:1px solid #d7cfc1;padding:44px 0 56px}h2{font-size:clamp(40px,4vw,66px)}.jp{letter-spacing:5px;color:#806850;font-size:14px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:48px 5%;margin-top:40px}article{justify-content:start;gap:5%}article i{flex:none;width:30%;aspect-ratio:1;background:url(crew.png) 0 0/200% 200%;mix-blend-mode:multiply}article:nth-child(2) i{background-position:100% 0}article.ricky i{background-position:100% 100%}article.simba i{background-position:0 100%}h3{font-size:30px}b{display:block;color:#a6400b;font:600 14px/1.45 Arial;margin:7px 0}article p{font-size:15px;margin:0;line-height:1.55}#gallery p{margin:20px 0 0;font:italic 21px Georgia}footer{border-top:1px solid #d7cfc1;padding:30px 0}
 @media(max-width:850px){.grid{grid-template-columns:1fr;gap:28px}article i{max-width:145px}main{display:block;padding:48px 0}figure{margin:44px auto 0;max-width:520px}h1{font-size:13vw}p{margin-right:0;max-width:100%}}
@@ -71,7 +78,7 @@ html{overflow-anchor:none}
 
 #enter{position:absolute;left:50%;top:89vh;top:89svh;transform:translate(-50%,-14px);width:96px;height:54px;background:transparent;border:0;cursor:pointer;pointer-events:auto}
 #orn[hidden]{display:none}
-</style><body><div id="scene">
+</style></head><body><div id="scene">
 <header id="top"><a class="brand" href="#top"><img src="simba-hd.svg" width="550" height="560" alt="Maison de Sz — Home Barista"></a><nav><a href="#story">Our story</a><a href="#menu">Menu</a><a href="#crew">Meet the Crew</a><a href="#gallery">Gallery</a></nav></header>
 <main id="story"><div><small>Home Barista Project</small><h1>Maison de Sz</h1><p>{{ site.story | escape }}</p><a class="link" href="#crew">Meet the Crew <span>↓</span></a></div><figure><svg viewBox="0 0 1536 1024" role="img" aria-label="Orange No. 76 espresso machine with an upside-down Aston Martin cup in front of an inverted Porsche cup on the warming rack">
   <defs>
@@ -236,4 +243,27 @@ function followHash(){
 }
 addEventListener('hashchange',followHash)
 if(location.hash) addEventListener('load',followHash)
-</script></body></html>
+</script>
+<script>
+(() => {
+  if (!('IntersectionObserver' in window) || typeof gtag !== 'function') return
+  // Record each section once per page load, after the entrance has revealed it.
+  const events = {story:'enter_site', menu:'view_menu', crew:'view_crew', gallery:'view_gallery'}
+  const seen = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue
+      const section = entry.target
+      seen.unobserve(section)
+      gtag('event', events[section.id])
+    }
+  }, {rootMargin:'0px 0px -15% 0px'})
+  function startTracking() {
+    if (scrollY + 1 < document.getElementById('distance').offsetHeight) return
+    removeEventListener('scroll', startTracking)
+    for (const id of Object.keys(events)) seen.observe(document.getElementById(id))
+  }
+  addEventListener('scroll', startTracking, {passive:true})
+  startTracking()
+})()
+</script>
+</body></html>
